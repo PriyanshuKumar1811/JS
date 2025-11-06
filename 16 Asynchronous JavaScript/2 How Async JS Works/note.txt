@@ -1,0 +1,118 @@
+Asynchronous JavaScript basically we can add a delay.
+
+JavaScript is a single threaded and synchronous language.
+
+    single threaded
+    ---------------
+
+        So single threaded basically means, it will basically do one thing at a time.
+
+            Ex- Two functions (function a, function b) one below the other. so it won't take both the functions 
+            and execute both of them parallelly. But it will take one function at a time, execute all the lines 
+            in the function and then go to the next function block executes every line in the function.
+            And even if there is no function, it will basically just execute one line at a time.
+
+    synchronous language
+    --------------------
+
+        So synchronous language basically means, it will execute the first line, then it will execute the second 
+        line, then it will execute the third line.
+
+        One below the other, one after the other.
+
+
+---------------Browser-------------------------------
+|                                                   |
+|   ----------JS Engine----------                   |                                       
+|   |                           |                   |                     
+|   |   |                   |   |                   |                            
+|   |   |                   |   |                   |
+|   |   |                   |   |     database      | 
+|   |   |                   |   |                   |
+|   |   |                   |   |     server        |  
+|   |   |                   |   |                   |  
+|   |   |                   |   |     timer         |
+|   |   |                   |   |                   |
+|   |   |                   |   |     location      |  
+|   |   |                   |   |                   |  
+|   |   |                   |   |     url           | 
+|   |   |                   |   |                   |
+|   |   |                   |   |                   |
+|   |   ---------------------   |                   |                
+|   |        Call Stack         |                   |
+|   -----------------------------                   |
+|                                                   |
+-----------------------------------------------------
+
+How does the browser basically provide all of these things to the JavaScript engine, So the browser provides 
+all of these things to the JavaScript engine, by using something called as a Web API.
+
+---------------Browser--------------------------------------
+|                                                          |
+|   ----------JS Engine----------                          |                                       
+|   |                           |                          |                     
+|   |   |                   |   |    -----Web API------    |                            
+|   |   |                   |   |    |                |    |
+|   |   |                   |   |    |    Timer       |    | 
+|   |   |                   |   |    |                |    |
+|   |   |                   |   |    |   DOM APIs     |    |  
+|   |   |                   |   |    |                |    |  
+|   |   |                   |   |    |  HTTP Request  |    |
+|   |   |                   |   |    |                |    |
+|   |   |                   |   |    |    Console     |    |  
+|   |   |                   |   |    |                |    |  
+|   |   |                   |   |    ------------------    | 
+|   |   |                   |   |                          |
+|   |   |                   |   |                          |
+|   |   ---------------------   |                          |                
+|   |        Call Stack         |                          |
+|   -----------------------------                          |
+|                                                          |
+------------------------------------------------------------
+
+console.log("Lets Begin");                          
+setTimeout(function() {
+    console.log("Lets Wait");
+}, 4000);
+console.log("Bye");
+
+---------------------
+| console         x |
+---------------------
+|                   |
+|   Lets Begin      |
+|   Bye             |
+|   Lets Wait       |
+|                   |
+---------------------
+
+
+---------------Browser---------------------------------------------------------------
+|                                                                                   |
+|   ----------JS Engine----------                                                   |                                       
+|   |                           |                                                   |                     
+|   |   |                   |   |                       -----Web API-------         |                            
+|   |   |                   |   |                       |                 |         |   
+|   |   |                   |   |                       |     Timer (4s)  |         | 
+|   |   |                   |   |                       |      |          |----     |
+|   |   |                   |   |                       |      |--> (cb)  |   |     |  
+|   |   |                   |   |                       |                 |   |     |  
+|   |   |                   |   |                       -------------------   |     |
+|   |   |                   |   |                                             |     |
+|   |   |                   |   |   Check Call Stack (if empty)               |     |
+|   |   |                   |   |     |                      |                |     |  
+|   |   |                   |   |     |    <---------------  |                |     |        
+|   |   |-------------------|   |     |    |              |  |                |     | 
+|   |   |        cb         |   | <------- |  Event Loop  |  |                |     |
+|   |   |                   |   |          |              |  |                |     |
+|   |   -----------------|---   |          ----------------  |                |     |                
+|   |        Call Stack  |      |                        |   |                |     |
+|   ---------------------|-------                        | check              |     |
+|                        |                               |                    |     |
+|                        |                          ---Call Back Queue----    |     |
+|                        |                          |                    |    |     |
+|                        |<-------------------------|       (cb)<--------|----|     |
+|                                                   |                    |          |
+|                                                   ----------------------          |
+|                                                                                   |
+-------------------------------------------------------------------------------------                                         |
